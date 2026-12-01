@@ -9,7 +9,7 @@
       if (u.hostname.indexOf('gumroad.com') < 0) return;
       if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', SITE);
       if (!u.searchParams.has('utm_medium')) u.searchParams.set('utm_medium', 'web');
-      u.searchParams.set('utm_campaign', location.pathname.replace(/\W+/g, '_').slice(0, 60) || 'home');
+      if (!u.searchParams.has('utm_campaign')) u.searchParams.set('utm_campaign', location.pathname.replace(/\W+/g, '_').slice(0, 60) || 'home');
       a.href = u.toString();
     } catch (e) {}
   }
@@ -19,6 +19,8 @@
     var a = e.target.closest && e.target.closest('a[href*="gumroad.com"]');
     if (!a) return;
     tag(a);
+    // CTA có trình ghi sự kiện riêng vẫn được gắn UTM, chỉ ghi một sự kiện.
+    if (a.matches('[data-v28-cta], [data-gumroad-track]')) return;
     if (window.goatcounter && window.goatcounter.count) {
       window.goatcounter.count({ path: 'click/' + SITE + '/' + (a.pathname.split('/').pop() || 'gumroad'), title: 'Gumroad click', event: true });
     }

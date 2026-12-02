@@ -32,7 +32,7 @@
   const PRESETS = {
     paycheck: [
       { label: "Entry Tech ($85k · CA vs TX)", set: { paySalary: 85000, payState: "CA", payCompareState: "TX", payFiling: "single", payFreq: "26", pay401k: 6, payHsa: 0, payHealth: 2400 } },
-      { label: "Senior SWE ($165k · CA vs WA)", set: { paySalary: 165000, payState: "CA", payCompareState: "WA", payFiling: "single", payFreq: "26", pay401k: 12, payHsa: 4300, payHealth: 3000 } },
+      { label: "Senior SWE ($165k · CA vs WA)", set: { paySalary: 165000, payState: "CA", payCompareState: "WA", payFiling: "single", payFreq: "26", pay401k: 12, payHsa: 4400, payHealth: 3000 } },
       { label: "NYC Finance ($140k · NY vs FL)", set: { paySalary: 140000, payState: "NY", payCompareState: "FL", payFiling: "single", payFreq: "24", pay401k: 10, payHsa: 2000, payHealth: 2800 } },
       { label: "Family ($135k · Married · IL vs TX)", set: { paySalary: 135000, payState: "IL", payCompareState: "TX", payFiling: "married", payFreq: "26", pay401k: 8, payHsa: 4000, payHealth: 5400 } }
     ],

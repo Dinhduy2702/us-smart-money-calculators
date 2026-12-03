@@ -15,40 +15,40 @@
       slot: "paycheck",
       id: "payPrimaryValue",
       tpl: "Budget your {val} take-home pay on autopilot",
-      sub: "Type 0 for Free Lite ($0) · Optional $19 Full — 50/30/20 Google Sheet OS.",
-      btn: "Get $0 Free Lite &rarr;",
+      sub: "$0 Free Lite (no card needed) · Optional $19 Full — 50/30/20 Google Sheet OS.",
+      btn: "Download Free 2026 Sheet ($0) &rarr;",
       url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
     },
     {
       slot: "compound",
       id: "cmpFinalValue",
       tpl: "Track your path to {val} in 1 Google Sheet",
-      sub: "Type 0 for Free Lite ($0) · Optional $19 Full — Live Net Worth & FIRE tracker.",
-      btn: "Get $0 Free Lite &rarr;",
+      sub: "$0 Free Lite (no card needed) · Optional $19 Full — Live Net Worth & FIRE tracker.",
+      btn: "Download Free 2026 Sheet ($0) &rarr;",
       url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
     },
     {
       slot: "mortgage",
       id: "mtgMonthlyTotal",
       tpl: "Fit this {val}/mo PITI into your 50/30/20 budget",
-      sub: "Type 0 for Free Lite ($0) · Optional $19 Full — Home equity & payoff tracker.",
-      btn: "Get $0 Free Lite &rarr;",
+      sub: "$0 Free Lite (no card needed) · Optional $19 Full — Home equity & payoff tracker.",
+      btn: "Download Free 2026 Sheet ($0) &rarr;",
       url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
     },
     {
       slot: "auto",
       id: "autoMonthly",
       tpl: "Keep this {val}/mo car note under 10% of pay",
-      sub: "Type 0 for Free Lite ($0) · Optional $19 Full — Automated monthly cash-flow OS.",
-      btn: "Get $0 Free Lite &rarr;",
+      sub: "$0 Free Lite (no card needed) · Optional $19 Full — Automated monthly cash-flow OS.",
+      btn: "Download Free 2026 Sheet ($0) &rarr;",
       url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
     },
     {
       slot: "freelance",
       id: "flQuarterly",
       tpl: "Automate your {val}/quarter IRS 1040-ES vault",
-      sub: "Type 0 for Free Lite ($0) · Optional $24 Full — Schedule C + mileage + P&L Sheet.",
-      btn: "Get $0 Free Lite &rarr;",
+      sub: "$0 Free Lite (no card needed) · Optional $24 Full — Schedule C + mileage + P&L Sheet.",
+      btn: "Download Free 2026 Sheet ($0) &rarr;",
       url: "https://897833387907.gumroad.com/l/us-freelancer-1099-tax-pnl-os-2026" + UTM
     }
   ];

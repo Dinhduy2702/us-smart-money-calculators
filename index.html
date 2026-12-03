@@ -770,7 +770,7 @@
             </div>
 
             <details class="advanced-details" open>
-              <summary>Quick Write-Off Builder (Mileage auto-calculated at $0.725/mi — H1 2026 IRS Notice 2026-10; $0.76 H2)</summary>
+              <summary>Quick Write-Off Builder (2026 IRS Mileage: $0.725/mi H1 Jan–Jun · $0.76/mi H2 Jul–Dec)</summary>
               <div class="advanced-inner">
                 <div class="field-row-3">
                   <div class="field">
@@ -785,6 +785,13 @@
                     <label for="flMiles">Business Miles</label>
                     <input class="input-box tabular" type="number" id="flMiles" min="0" max="100000" step="100" value="1500">
                   </div>
+                </div>
+                <div class="field" style="margin-top:0.75rem;">
+                  <label for="flMileagePeriod">2026 IRS Business Mileage Rate Period</label>
+                  <select class="select-box" id="flMileagePeriod" aria-label="2026 IRS Business Mileage Rate Period">
+                    <option value="0.725" selected>H1 2026 (Jan–Jun): $0.725/mi — IRS Notice 2026-10</option>
+                    <option value="0.76">H2 2026 (Jul–Dec): $0.76/mi — IRS Mid-Year Adjustment</option>
+                  </select>
                 </div>
               </div>
             </details>
@@ -820,6 +827,9 @@
           </table>
 
           <div class="insight-box" id="flInsightBox"></div>
+          <div class="insight-box" id="flQbiPhaseoutNote" style="margin-top:0.65rem;font-size:0.84rem;">
+            <strong>IRS Form 8995 QBI Sec. 199A Phase-Out Note:</strong> Simplified 20% QBI cap applies below ~$200k Single / ~$400k MFJ taxable income. Above these thresholds, W-2 wage, UBIA, and SSTB phase-out limits require <strong>IRS Form 8995-A</strong>.
+          </div>
           <div class="result-cta-card" data-result-cta="freelance"></div>
         </div>
       </div>

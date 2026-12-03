@@ -87,7 +87,7 @@ window.SMARTMONEY_CONFIG = {
       checklist: [
         "Use IRS Safe Harbor: pay 100% of prior year tax (110% if AGI > $150k).",
         "Pay quarterly estimates free via IRS Direct Pay (no card fees).",
-        "Log home office, software, and $0.70/mi business mileage monthly.",
+        "Log home office, software, and 2026 IRS business mileage ($0.725/mi H1 Jan–Jun · $0.76/mi H2 Jul–Dec) monthly.",
         "Auto-move 25% to 30% of every 1099 invoice into a dedicated HYSA."
       ],
       url: "" // Dan link Affiliate Tax Software (TurboTax / FreeTaxUSA / H&R Block)

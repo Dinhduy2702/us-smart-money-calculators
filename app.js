@@ -782,7 +782,9 @@
     const homeOffice = Math.max(0, Number($("flHomeOffice").value) || 0);
     const gear = Math.max(0, Number($("flGear").value) || 0);
     const miles = Math.max(0, Number($("flMiles").value) || 0);
-    const mileageDed = miles * 0.725;
+    const mileageRate = Number(($("flMileagePeriod") && $("flMileagePeriod").value) || 0.725);
+    const mileagePeriodLabel = mileageRate >= 0.75 ? "H2 2026 ($0.76/mi)" : "H1 2026 ($0.725/mi)";
+    const mileageDed = miles * mileageRate;
     const totalExp = baseExp + homeOffice + gear + mileageDed;
 
     const stateCode = $("flState").value;
@@ -818,7 +820,7 @@
     $("flSavePct").textContent = fmtPct(savePct);
 
     $("flBreakdownBody").innerHTML = `
-      <tr><td><span class="swatch" style="background:var(--accent-emerald);"></span>Total Business Write-Offs (incl. ${fmtUSD(mileageDed)} mileage)</td><td class="tabular">-${fmtUSD(totalExp)}</td></tr>
+      <tr><td><span class="swatch" style="background:var(--accent-emerald);"></span>Total Business Write-Offs (incl. ${fmtUSD(mileageDed)} mileage · ${mileagePeriodLabel})</td><td class="tabular">-${fmtUSD(totalExp)}</td></tr>
       <tr><td><span class="swatch" style="background:var(--accent-slate);"></span>Self-Employment Tax (15.3% on 92.35%)</td><td class="tabular">${fmtUSD(seTax)}</td></tr>
       <tr><td><span class="swatch" style="background:var(--accent-navy);"></span>Federal Income Tax (after ${fmtUSD(qbiDed)} QBI 20% ded.)</td><td class="tabular">${fmtUSD(fedTax)}</td></tr>
       <tr><td><span class="swatch" style="background:var(--accent-amber);"></span>${stObj.name} State Tax</td><td class="tabular">${fmtUSD(stateTax)}</td></tr>
@@ -826,6 +828,19 @@
     `;
 
     $("flInsightBox").innerHTML = `<strong>Safe-Harbor Strategy:</strong> Auto-transfer <strong>${Math.ceil(savePct)}%</strong> of every client invoice into a separate High-Yield Savings Account so your <strong>${fmtUSD(quarterly)}</strong> quarterly IRS payment is always ready (and earns interest until due).`;
+
+    const qbiNoteEl = $("flQbiPhaseoutNote");
+    if (qbiNoteEl) {
+      const qbiThreshold = filing === "married" ? 400000 : 200000;
+      const filingLabel = filing === "married" ? "MFJ" : "Single/HoH";
+      if (preQbiTaxable > qbiThreshold) {
+        qbiNoteEl.style.borderLeft = "4px solid var(--accent-amber, #d97706)";
+        qbiNoteEl.innerHTML = `<strong>QBI Sec. 199A Phase-Out Alert (IRS Form 8995-A):</strong> Estimated pre-QBI taxable income (<strong>${fmtUSD(preQbiTaxable)}</strong>) exceeds the ~${fmtUSD(qbiThreshold)} ${filingLabel} threshold (&gt;$200k Single / &gt;$400k MFJ). Your 20% QBI deduction may be reduced or phased out by W-2 wage, UBIA, or SSTB limits — compute exact eligibility using <strong>IRS Form 8995-A</strong>.`;
+      } else {
+        qbiNoteEl.style.borderLeft = "";
+        qbiNoteEl.innerHTML = `<strong>IRS Form 8995 QBI Sec. 199A Note:</strong> Simplified 20% QBI cap applies below ~${fmtUSD(qbiThreshold)} ${filingLabel} taxable income. If taxable income exceeds &gt;$200k Single / &gt;$400k MFJ, phase-out &amp; W-2/SSTB rules require <strong>IRS Form 8995-A</strong>.`;
+      }
+    }
 
     const dueDates = [
       { q: "Q1 Payment", date: "Apr 15, 2026", period: "Jan 1 to Mar 31 income" },
@@ -1166,7 +1181,7 @@
     });
 
     ["autoPrice", "autoDown", "autoApr", "autoMonths", "autoTax", "autoMonthlyIncome"].forEach((id) => bind(id, updateAuto));
-    ["flRevenue", "flExpenses", "flState", "flFiling", "flHomeOffice", "flGear", "flMiles"].forEach((id) => bind(id, updateFreelance));
+    ["flRevenue", "flExpenses", "flState", "flFiling", "flHomeOffice", "flGear", "flMiles", "flMileagePeriod"].forEach((id) => bind(id, updateFreelance));
 
     const initialHash = (window.location.hash || "").replace("#", "");
     const startTab = urlTab || (TOOL_META[initialHash] ? initialHash : "paycheck");

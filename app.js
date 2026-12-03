@@ -782,7 +782,7 @@
     const homeOffice = Math.max(0, Number($("flHomeOffice").value) || 0);
     const gear = Math.max(0, Number($("flGear").value) || 0);
     const miles = Math.max(0, Number($("flMiles").value) || 0);
-    const mileageDed = miles * 0.70;
+    const mileageDed = miles * 0.725;
     const totalExp = baseExp + homeOffice + gear + mileageDed;
 
     const stateCode = $("flState").value;
@@ -795,8 +795,11 @@
     const seTax = ssPart + medPart;
     const halfSeDed = seTax / 2;
 
-    const stdDed = TAX.standardDeduction[filing] || 15000;
-    const qbiDed = Math.max(0, (netProfit - halfSeDed) * 0.20);
+    const stdDed = TAX.standardDeduction[filing] || 16100;
+    // IRS Form 8995 Sec. 199A: QBI deduction is capped at 20% of taxable income before QBI
+    const qbiBase = Math.max(0, netProfit - halfSeDed);
+    const preQbiTaxable = Math.max(0, netProfit - halfSeDed - stdDed);
+    const qbiDed = Math.min(qbiBase, preQbiTaxable) * 0.20;
     const fedTaxable = Math.max(0, netProfit - halfSeDed - stdDed - qbiDed);
     const fedTax = calcFederalDetails(fedTaxable, filing).totalTax;
 
